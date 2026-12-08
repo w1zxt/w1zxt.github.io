@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://w1zxt.github.io/sitemap.xml
