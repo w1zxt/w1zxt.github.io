@@ -1,0 +1,48 @@
+name: "Запрос на небольшую задачу"
+description: "Опишите, что нужно сделать или автоматизировать"
+title: "[Запрос] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Спасибо за интерес к проектам w1zxt!
+
+        **Важно:** этот запрос будет публичным. Не прикладывайте пароли, API-токены, номера телефонов, адреса, персональные данные или приватные клиентские файлы.
+        
+        Запрос не является договором. Объём, сроки, стоимость и любые платные договорённости согласуются отдельно с участием родителя или законного представителя.
+  - type: dropdown
+    id: category
+    attributes:
+      label: Направление
+      options:
+        - Python-скрипт или автоматизация
+        - Telegram-бот
+        - CSV / Excel
+        - Minecraft YAML / конфиги
+        - Небольшой сайт
+        - Другое
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: Что нужно сделать?
+      description: Опишите желаемый результат и текущую проблему.
+      placeholder: "Например: проверить CSV-файл и удалить дубликаты..."
+    validations:
+      required: true
+  - type: textarea
+    id: requirements
+    attributes:
+      label: Требования и ограничения
+      description: Укажите нужные функции, формат файлов и окружение. Не публикуйте секреты.
+      placeholder: "ОС, версия Python, формат файла, ожидаемое поведение..."
+    validations:
+      required: false
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Как проверить готовый результат?
+      description: По каким признакам будет понятно, что задача выполнена?
+    validations:
+      required: false
