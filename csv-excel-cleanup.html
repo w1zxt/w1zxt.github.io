@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090e1b">
+  <meta name="description" content="Как очистить CSV и Excel от пустых строк, точных дубликатов и лишних пробелов. Возможности CSVFixer, примеры команд и ограничения.">
+  <meta property="og:title" content="Очистка CSV и Excel — CSVFixer">
+  <meta property="og:description" content="Локальная обработка CSV и XLSX на Python без загрузки файлов на сторонний сервер.">
+  <meta property="og:url" content="https://w1zxt.github.io/csv-excel-cleanup.html">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; upgrade-insecure-requests">
+  <link rel="canonical" href="https://w1zxt.github.io/csv-excel-cleanup.html">
+  <title>Очистка CSV и Excel — CSVFixer</title>
+  <style>
+    :root{color-scheme:dark;--bg:#090e1b;--panel:#10182a;--text:#f2f5fb;--muted:#a3afc3;--line:rgba(176,194,225,.14);--mint:#70e1c0;--accent:#aab0ff;--max:850px}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 82% 0%,rgba(93,109,220,.16),transparent 36%),var(--bg);color:var(--text);font:16px/1.8 system-ui,sans-serif}
+    a{color:#b9c0ff;text-decoration:none}a:hover{color:var(--mint)}.wrap{width:min(calc(100% - 32px),var(--max));margin:auto}
+    header{border-bottom:1px solid var(--line);padding:20px 0}header .wrap,footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    .brand{font-weight:800;color:var(--text);letter-spacing:-.04em}.eyebrow{margin-top:58px;color:var(--mint);font:12px monospace;letter-spacing:.13em;text-transform:uppercase}
+    h1{font-size:clamp(36px,6vw,58px);line-height:1.08;letter-spacing:-.055em;margin:15px 0 20px}
+    h2{font-size:23px;letter-spacing:-.035em;margin:36px 0 10px}p,li{color:var(--muted)}strong{color:var(--text)}
+    .lead{font-size:18px}.panel{margin:24px 0;padding:20px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.025)}
+    pre{overflow:auto;padding:16px;border-radius:12px;background:#060a13;border:1px solid var(--line);color:#d7e1f3;font:13px/1.7 ui-monospace,monospace}
+    code{font-family:ui-monospace,monospace;color:#c6cdfc}.actions{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 60px}
+    .btn{display:inline-flex;padding:12px 16px;border-radius:11px;background:linear-gradient(110deg,#a7adff,#71e3c6);color:#09111d;font-weight:800}
+    .btn.secondary{background:transparent;border:1px solid var(--line);color:var(--text)}
+    footer{border-top:1px solid var(--line);padding:24px 0;color:#7f8ba2;font-size:12px}
+  </style>
+</head>
+<body>
+  <header><div class="wrap"><a class="brand" href="/">w1zxt / portfolio</a><a href="/">← На главную</a></div></header>
+  <main class="wrap">
+    <div class="eyebrow">Python · CSV · Excel · Data cleanup</div>
+    <h1>Как аккуратно очистить CSV и Excel</h1>
+    <p class="lead">CSVFixer — небольшой Python-инструмент для повторяемой очистки таблиц. Он помогает убрать пустые строки, точные дубликаты, случайные пробелы и привести заголовки к единому виду.</p>
+
+    <div class="panel"><strong>Главный принцип:</strong> файлы обрабатываются локально на вашем компьютере. CSVFixer не отправляет таблицы на сторонний сервер и не изменяет исходный файл — результат сохраняется отдельно.</div>
+
+    <h2>Что умеет CSVFixer</h2>
+    <ul>
+      <li>Читает CSV с несколькими распространёнными кодировками и разделителями.</li>
+      <li>Открывает XLSX; можно указать лист таблицы.</li>
+      <li>Удаляет полностью пустые строки и точные дубли строк.</li>
+      <li>Обрезает лишние пробелы и нормализует заголовки в snake_case.</li>
+      <li>Создаёт JSON-отчёт с количеством изменений и предупреждениями.</li>
+      <li>Поддерживает предварительный просмотр через <code>--dry-run</code>.</li>
+    </ul>
+
+    <h2>Пример запуска</h2>
+    <p>Установите Python 3.11 или новее, клонируйте репозиторий и установите пакет:</p>
+    <pre>git clone https://github.com/w1zxt/csvfixer.git
+cd csvfixer
+python -m venv .venv
+pip install -e .</pre>
+    <p>Очистка CSV с отдельным файлом отчёта:</p>
+    <pre>csvfixer messy.csv -o cleaned.csv --report report.json</pre>
+    <p>Обработка выбранного листа Excel:</p>
+    <pre>csvfixer sales.xlsx -o sales.cleaned.xlsx --sheet "January"</pre>
+    <p>Предварительный просмотр без записи результата:</p>
+    <pre>csvfixer messy.csv --dry-run</pre>
+
+    <h2>Что важно знать об ограничениях</h2>
+    <ul>
+      <li>Дубликаты определяются точно и с учётом регистра после необязательной обрезки пробелов. Смысловые совпадения инструмент не угадывает.</li>
+      <li>Для XLSX по умолчанию используется первый лист; нужный лист можно указать явно.</li>
+      <li>Формулы читаются как значения; XLSM с макросами не поддерживается.</li>
+      <li>Редкие кодировки могут потребовать ручной проверки предпросмотра и отчёта.</li>
+      <li>Перед использованием результата в важных процессах проверьте очищенный файл и сохраните резервную копию.</li>
+    </ul>
+
+    <div class="panel"><strong>Нужна похожая автоматизация?</strong><p>Можно обсудить обработку другого формата, объединение файлов или повторяемую задачу с таблицами. Сначала уточняются входные данные и критерии результата.</p></div>
+    <div class="actions">
+      <a class="btn" href="https://github.com/w1zxt/csvfixer" target="_blank" rel="noopener noreferrer">Исходный код CSVFixer ↗</a>
+      <a class="btn secondary" href="https://github.com/w1zxt/w1zxt.github.io/issues/new?template=project-request.yml" target="_blank" rel="noopener noreferrer">Описать задачу ↗</a>
+    </div>
+  </main>
+  <footer><div class="wrap"><span>© 2026 w1zxt</span><a href="https://github.com/w1zxt" target="_blank" rel="noopener noreferrer">GitHub profile</a></div></footer>
+</body>
+</html>
