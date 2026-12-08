@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="Услуги w1zxt: небольшие Python-скрипты, Telegram-боты, автоматизация, CSV/Excel и YAML. Стоимость согласуется до начала работы.">
+  <title>Услуги и цены — w1zxt</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:dark;--bg:#090e1b;--panel:#10182a;--text:#f2f5fb;--muted:#a3afc3;--line:rgba(176,194,225,.14);--accent:#8d9cff;--mint:#70e1c0;--max:1000px}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 82% 0%,rgba(93,109,220,.16),transparent 36%),var(--bg);color:var(--text);font-family:Manrope,system-ui,sans-serif;line-height:1.65}
+    a{color:inherit;text-decoration:none}.wrap{width:min(calc(100% - 40px),var(--max));margin-inline:auto}
+    .topbar{position:sticky;top:0;z-index:5;background:rgba(9,14,27,.84);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:11px;font-size:21px;font-weight:800;letter-spacing:-.04em}
+    .mark{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#a4aaff,#5de0c2);display:grid;place-items:center;color:#0b1020;font:500 17px "DM Mono",monospace}
+    .navlinks{display:flex;gap:22px;color:var(--muted);font-size:13px;font-weight:700}.navright{display:flex;align-items:center;gap:14px}.textlink{font-size:13px;font-weight:800;color:#bdc5d6}
+    .lang{border:1px solid var(--line);background:transparent;color:var(--text);padding:8px 11px;border-radius:10px;font:700 12px Manrope;cursor:pointer}
+    main{padding:80px 0 90px}.eyebrow{color:var(--mint);font:500 11px "DM Mono",monospace;letter-spacing:.14em;text-transform:uppercase}
+    h1{font-size:clamp(42px,6vw,66px);line-height:1.06;letter-spacing:-.065em;margin:18px 0}.lead{font-size:16px;line-height:1.8;color:var(--muted);max-width:680px;margin:0}
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;margin-top:44px}.card{border:1px solid var(--line);border-radius:18px;background:linear-gradient(150deg,rgba(20,31,52,.94),rgba(13,21,37,.96));padding:24px}
+    .card h2{font-size:18px;margin:0 0 8px;letter-spacing:-.03em}.card p{font-size:13px;color:var(--muted);margin:0;line-height:1.75}
+    .price{font:500 18px "DM Mono",monospace;color:var(--mint);margin-top:20px}.small{font-size:11px;color:#8592a9;margin-top:5px}
+    .wide{grid-column:1/-1}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:42px}
+    .step{padding:18px;border:1px solid var(--line);border-radius:15px;background:rgba(255,255,255,.02)}.num{font:12px "DM Mono",monospace;color:var(--mint)}.step b{display:block;font-size:13px;margin:10px 0 5px}.step span{font-size:11px;color:var(--muted);line-height:1.6}
+    .terms{margin-top:28px;padding:22px;border:1px solid rgba(141,156,255,.2);border-radius:16px;background:rgba(141,156,255,.055)}.terms h2{font-size:17px;margin:0 0 8px}.terms p,.terms li{font-size:12px;color:var(--muted);line-height:1.8}.terms ul{margin:8px 0 0;padding-left:18px}
+    .cta{margin-top:40px;padding:28px;border-radius:20px;background:linear-gradient(110deg,rgba(141,156,255,.14),rgba(112,225,192,.09));border:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:20px}
+    .cta h2{font-size:22px;margin:0 0 5px}.cta p{margin:0;color:var(--muted);font-size:12px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 18px;border-radius:12px;background:linear-gradient(110deg,#a7adff,#71e3c6);color:#09111d;font-size:13px;font-weight:800;white-space:nowrap}
+    footer{border-top:1px solid var(--line);padding:25px 0;color:#7f8ba2;font-size:11px}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    @media(max-width:700px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}.steps{grid-template-columns:1fr 1fr}.cta{align-items:flex-start;flex-direction:column}}
+    @media(max-width:520px){.wrap{width:calc(100% - 28px)}.nav{height:66px}.navlinks{display:none}main{padding:62px 0}.steps{grid-template-columns:1fr}.btn{width:100%}}
+  </style>
+</head>
+<body>
+  <header class="topbar"><div class="wrap nav">
+    <a class="brand" href="index.html"><span class="mark">&lt;/&gt;</span><span>w1zxt</span></a>
+    <nav class="navlinks"><a href="index.html" data-ru="Главная" data-en="Home">Главная</a><a href="index.html#projects" data-ru="Проекты" data-en="Projects">Проекты</a></nav>
+    <div class="navright"><a class="textlink" href="https://github.com/w1zxt" target="_blank" rel="noreferrer">GitHub ↗</a><button class="lang" id="langToggle" type="button">EN</button></div>
+  </div></header>
+  <main class="wrap">
+    <div class="eyebrow" data-ru="Формат работы" data-en="Working together">Формат работы</div>
+    <h1 data-ru="Услуги и <span style='color:#9faaff'>стоимость.</span>" data-en="Services & <span style='color:#9faaff'>pricing.</span>">Услуги и <span style="color:#9faaff">стоимость.</span></h1>
+    <p class="lead" data-ru="Беру небольшие и понятные задачи по Python, Telegram и обработке данных. Стоимость зависит от объёма: сначала уточняем требования и согласуем цену, затем начинается работа." data-en="I take on small, clearly scoped tasks involving Python, Telegram and data processing. Pricing depends on scope: we clarify requirements and agree on a price before work begins.">Беру небольшие и понятные задачи по Python, Telegram и обработке данных. Стоимость зависит от объёма: сначала уточняем требования и согласуем цену, затем начинается работа.</p>
+
+    <section class="grid" aria-label="Services">
+      <article class="card"><h2 data-ru="Небольшие исправления" data-en="Small fixes">Небольшие исправления</h2><p data-ru="Исправить ошибку, доработать существующий скрипт, добавить небольшую функцию или помочь разобраться с запуском." data-en="Fix a bug, adjust an existing script, add a small feature or help troubleshoot setup.">Исправить ошибку, доработать существующий скрипт, добавить небольшую функцию или помочь разобраться с запуском.</p><div class="price" data-ru="от 300 ₽" data-en="from 300 RUB">от 300 ₽</div><div class="small" data-ru="Базовый ориентир для простой задачи" data-en="Baseline for a small, simple task">Базовый ориентир для простой задачи</div></article>
+      <article class="card"><h2 data-ru="Python-скрипты и автоматизация" data-en="Python scripts & automation">Python-скрипты и автоматизация</h2><p data-ru="Обработка файлов, преобразование CSV/JSON, повторяющиеся операции, работа с API и небольшие утилиты." data-en="File processing, CSV/JSON conversion, repetitive workflows, API integrations and small utilities.">Обработка файлов, преобразование CSV/JSON, повторяющиеся операции, работа с API и небольшие утилиты.</p><div class="price" data-ru="После оценки задачи" data-en="Quoted after review">После оценки задачи</div><div class="small" data-ru="Цена согласуется до начала работы" data-en="Price agreed before work starts">Цена согласуется до начала работы</div></article>
+      <article class="card"><h2 data-ru="Telegram-боты" data-en="Telegram bots">Telegram-боты</h2><p data-ru="Простые боты для заявок, меню, уведомлений, каталога, сбора данных и отправки файлов." data-en="Simple bots for intake forms, menus, notifications, catalogs, data collection and file delivery.">Простые боты для заявок, меню, уведомлений, каталога, сбора данных и отправки файлов.</p><div class="price" data-ru="После оценки задачи" data-en="Quoted after review">После оценки задачи</div><div class="small" data-ru="Зависит от сценариев и интеграций" data-en="Depends on workflows and integrations">Зависит от сценариев и интеграций</div></article>
+      <article class="card"><h2 data-ru="CSV / Excel / YAML" data-en="CSV / Excel / YAML">CSV / Excel / YAML</h2><p data-ru="Очистка таблиц, поиск дубликатов, конвертация данных и диагностика конфигурационных файлов." data-en="Spreadsheet cleanup, duplicate detection, data conversion and configuration-file diagnostics.">Очистка таблиц, поиск дубликатов, конвертация данных и диагностика конфигурационных файлов.</p><div class="price" data-ru="После оценки задачи" data-en="Quoted after review">После оценки задачи</div><div class="small" data-ru="Учитываются формат и объём данных" data-en="Depends on data format and volume">Учитываются формат и объём данных</div></article>
+    </section>
+
+    <section>
+      <div class="eyebrow" style="margin-top:48px" data-ru="Простой процесс" data-en="A simple process">Простой процесс</div>
+      <div class="steps">
+        <div class="step"><div class="num">01</div><b data-ru="Обсуждаем" data-en="Discuss">Обсуждаем</b><span data-ru="Ты описываешь задачу и желаемый результат." data-en="You describe the task and desired outcome.">Ты описываешь задачу и желаемый результат.</span></div>
+        <div class="step"><div class="num">02</div><b data-ru="Оцениваем" data-en="Scope it">Оцениваем</b><span data-ru="Уточняем детали, сроки и фиксируем цену." data-en="Clarify details, timeline and agree on the price.">Уточняем детали, сроки и фиксируем цену.</span></div>
+        <div class="step"><div class="num">03</div><b data-ru="Разрабатываю" data-en="Build">Разрабатываю</b><span data-ru="Показываю промежуточный результат, если это нужно." data-en="Share progress when it is useful for the task.">Показываю промежуточный результат, если это нужно.</span></div>
+        <div class="step"><div class="num">04</div><b data-ru="Передаю" data-en="Deliver">Передаю</b><span data-ru="Отправляю результат и инструкцию по запуску." data-en="Deliver the result and setup instructions.">Отправляю результат и инструкцию по запуску.</span></div>
+      </div>
+    </section>
+
+    <section class="terms">
+      <h2 data-ru="Что важно заранее" data-en="A few things up front">Что важно заранее</h2>
+      <ul>
+        <li data-ru="300 ₽ — стартовый ориентир для небольшой простой задачи, не фиксированная цена на любой проект." data-en="300 RUB is a starting point for a small, simple task — not a flat price for every project.">300 ₽ — стартовый ориентир для небольшой простой задачи, не фиксированная цена на любой проект.</li>
+        <li data-ru="До начала работы согласуем объём, результат, сроки и итоговую стоимость." data-en="Before work begins, we agree on scope, deliverables, timeline and total price.">До начала работы согласуем объём, результат, сроки и итоговую стоимость.</li>
+        <li data-ru="Для оценки могут понадобиться пример файла, описание процесса или список нужных команд." data-en="A sample file, workflow description or list of required commands may be needed for an estimate.">Для оценки могут понадобиться пример файла, описание процесса или список нужных команд.</li>
+        <li data-ru="Не обещаю функциональность, которую мы не согласовали; интеграции, хостинг и платные сервисы оцениваются отдельно." data-en="I won't promise features we haven't agreed on; integrations, hosting and paid services are scoped separately.">Не обещаю функциональность, которую мы не согласовали; интеграции, хостинг и платные сервисы оцениваются отдельно.</li>
+      </ul>
+    </section>
+
+    <section class="cta"><div><h2 data-ru="Опиши свою задачу" data-en="Tell me what you need">Опиши свою задачу</h2><p data-ru="Напиши в Telegram — разберём требования и договоримся о понятном объёме работ." data-en="Message me on Telegram — we'll clarify the requirements and agree on a clear scope.">Напиши в Telegram — разберём требования и договоримся о понятном объёме работ.</p></div><a class="btn" href="https://t.me/w1zxt1" target="_blank" rel="noreferrer">Telegram ↗</a></section>
+  </main>
+  <footer><div class="wrap foot"><span>© 2026 w1zxt</span><span><a class="textlink" href="index.html" data-ru="На главную" data-en="Home">На главную</a> · <a class="textlink" href="https://github.com/w1zxt">GitHub</a></span></div></footer>
+  <script>
+    (function(){
+      const button=document.getElementById("langToggle");let lang="ru";
+      button.addEventListener("click",function(){
+        lang=lang==="ru"?"en":"ru";document.documentElement.lang=lang;
+        document.querySelectorAll("[data-ru][data-en]").forEach(function(node){node.innerHTML=node.getAttribute("data-"+lang)});
+        button.textContent=lang==="ru"?"EN":"RU";
+        document.title=lang==="ru"?"Услуги и цены — w1zxt":"Services & pricing — w1zxt";
+      });
+    })();
+  </script>
+</body>
+</html>
