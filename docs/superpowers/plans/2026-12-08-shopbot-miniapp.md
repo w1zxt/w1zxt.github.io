@@ -48,7 +48,7 @@
 - Produces: `TelegramAuthError(ValueError)`.
 
 - [ ] **Step 1: Write failing tests** for a valid signed payload, a modified payload, an expired auth_date, a future auth_date, missing hash/user, malformed user JSON, and duplicate query keys.
-- [ ] **Step 2: Run** `pytest tests/test_auth.py -q`. Expected: collection succeeds and tests fail because the module/API is absent.
+- [ ] **Step 2: Run** `pytest tests/test_auth.py -q`. Expected: pytest reports collection errors because `telegram_order_bot.auth` does not exist yet; this is the intended RED result.
 - [ ] **Step 3: Implement** HMAC verification using Telegram's Web App algorithm, constant-time hash comparison, strict parsing, timestamp bounds, and typed user extraction. Reject duplicate keys rather than silently choosing one.
 - [ ] **Step 4: Run** `pytest tests/test_auth.py -q`. Expected: all auth tests pass.
 - [ ] **Step 5: Commit** `feat(auth): verify Telegram Mini App init data`.
@@ -90,7 +90,7 @@
 - Use Pydantic request models for product IDs, quantity deltas, customer name, phone, and note.
 
 - [ ] **Step 1: Write failing API tests** for unauthenticated access, invalid initData, current-user profile, catalog search/category, per-user cart isolation, quantity changes, empty-cart checkout rejection, successful order creation, order history isolation, and notification failure after commit.
-- [ ] **Step 2: Run** `pytest tests/test_api.py -q`. Expected: tests fail because the API module/routes do not exist.
+- [ ] **Step 2: Run** `pytest tests/test_api.py -q`. Expected: pytest reports collection errors because `telegram_order_bot.api` does not exist yet; this is the intended RED result.
 - [ ] **Step 3: Implement** the app factory, typed request/response models, auth dependency, route handlers, and a minimal Telegram notifier. Derive all user IDs from verified initData. Do not expose admin CRUD endpoints in the Mini App.
 - [ ] **Step 4: Run** `pytest tests/test_api.py -q`. Expected: all API tests pass.
 - [ ] **Step 5: Commit** `feat(api): add authenticated Mini App storefront API`.
@@ -140,8 +140,8 @@
 - Do not persist Telegram initData or user data in localStorage.
 - Use Telegram theme/viewport APIs where available, with a readable local preview state that clearly explains that authenticated checkout requires opening the app in Telegram.
 
-- [ ] **Step 1: Write failing tests** for price formatting, cart totals, and empty/invalid API base configuration.
-- [ ] **Step 2: Run** `cd frontend && npm test -- --run`. Expected: tests fail because the frontend project is not yet present.
+- [ ] **Step 1: Create only the minimal frontend test harness** (`package.json`, TypeScript/Vite/Vitest configuration and lockfile), then write failing tests for price formatting and cart totals. Do not create the React app or production UI yet.
+- [ ] **Step 2: Run** `cd frontend && npm test -- --run`. Expected: Vitest starts and the new tests fail because the production utility module is not implemented.
 - [ ] **Step 3: Implement** a responsive storefront with catalog, category filter, search, product cards, cart, checkout form, order history, loading/empty/error states, and a clear Telegram-only authentication boundary. Keep visual dependencies minimal; use CSS and small focused components.
 - [ ] **Step 4: Run** `cd frontend && npm test -- --run && npm run build`. Expected: tests and production build pass.
 - [ ] **Step 5: Commit** `feat(frontend): add Telegram Mini App storefront`.
@@ -155,7 +155,7 @@
 - Create: `docs/mini-app-setup.md`
 - Modify: `.gitignore` if needed.
 
-- [ ] **Step 1: Add a CI workflow check** that installs Python dev dependencies, runs Ruff and pytest, installs Node dependencies with `npm ci`, runs frontend tests and builds the frontend.
+- [ ] **Step 1: Add `ruff>=0.9,<1` to the Python dev dependencies and add a CI workflow check** that installs Python dev dependencies, runs Ruff and pytest, installs Node dependencies with `npm ci`, runs frontend tests and builds the frontend.
 - [ ] **Step 2: Update documentation** with separate bot/API/frontend startup commands, BotFather Mini App URL setup, HTTPS requirement, environment variables, test commands, manual-order limitation, and deployment notes. Document that payment integration is not included.
 - [ ] **Step 3: Run** `pytest`, `ruff check .`, `cd frontend && npm ci && npm test -- --run && npm run build`. Expected: all commands exit 0.
 - [ ] **Step 4: Inspect** the final diff and scan for committed tokens, real customer data, broken API ownership checks, and frontend exposure of secrets.
