@@ -31,6 +31,6 @@ This is a static website. In the repository settings, open **Pages** and select 
 ## Contact
 
 - GitHub: https://github.com/w1zxt
-- Telegram: https://t.me/w1zxt1
+- Project request: https://github.com/w1zxt/w1zxt.github.io/issues/new?template=project-request.yml
 
 The showcased repositories are independent demonstration projects, not paid-client case studies or testimonials. The site deliberately avoids invented reviews and unsupported service claims.
