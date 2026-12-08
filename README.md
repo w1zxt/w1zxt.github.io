@@ -6,19 +6,24 @@ Personal portfolio site for Python tools, Telegram bots and automation.
 
 ## Pages
 
-- \`index.html\` — bilingual portfolio and selected projects.
-- \`services.html\` — services, pricing guidance and work process.
-- \`assets/favicon.svg\` — site icon.
+- `index.html` — bilingual portfolio and selected projects.
+- `services.html` — services, pricing guidance and work process.
+- `assets/favicon.svg` — site icon.
 
 ## Featured repositories
 
-- [CSVFixer](https://github.com/w1zxt/csvfixer) — local CSV/XLSX cleanup utility with CLI and Streamlit UI.
+- [Telegram Order Bot](https://github.com/w1zxt/telegram-order-bot) — demo storefront built with aiogram and SQLite.
+- [Stream Question Bot](https://github.com/w1zxt/stream-question-bot) — collects stream questions, filters exact duplicates and notifies a host.
+- [Telegram File Gate](https://github.com/w1zxt/telegram-file-gate) — checks channel membership before file or link delivery.
+- [Discord Ticket Bot](https://github.com/w1zxt/discord-ticket-bot) — private support channels and staff controls.
+- [CSVFixer](https://github.com/w1zxt/csvfixer) — local CSV/XLSX cleanup with CLI and Streamlit UI.
+- [Excel Merge](https://github.com/w1zxt/excel-merge) — combines XLSX workbooks with matching headers.
+- [PDF Toolbox](https://github.com/w1zxt/pdf-toolbox) — local PDF merge and page extraction.
 - [Minecraft Config Doctor](https://github.com/w1zxt/minecraft-config-doctor) — offline YAML diagnostics for Minecraft plugin configs.
-- [Telegram Order Bot](https://github.com/w1zxt/telegram-order-bot) — aiogram + SQLite storefront example.
 
 ## Publish with GitHub Pages
 
-This is a static website. In the repository settings, open **Pages** and select **Deploy from a branch**, branch \`main\`, folder \`/(root)\`. The special user-site repository name \`w1zxt.github.io\` maps to the site URL above.
+This is a static website. In the repository settings, open **Pages** and select **Deploy from a branch**, branch `main`, folder `/(root)`. The special user-site repository name `w1zxt.github.io` maps to the site URL above.
 
 ## Security notes
 
