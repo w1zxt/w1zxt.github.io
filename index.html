@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="Портфолио w1zxt: Python-автоматизация, Telegram-боты, инструменты для Minecraft и обработка CSV/Excel.">
+  <meta property="og:title" content="w1zxt — Python & Automation">
+  <meta property="og:description" content="Небольшие инструменты, боты и автоматизация. Посмотрите проекты и свяжитесь для обсуждения задачи.">
+  <meta property="og:type" content="website">
+  <title>w1zxt — Python, боты и автоматизация</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:dark;--bg:#090e1b;--panel:#10182a;--panel2:#131f34;--text:#f2f5fb;--muted:#a3afc3;--line:rgba(176,194,225,.14);--accent:#8d9cff;--mint:#70e1c0;--max:1120px}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:radial-gradient(ellipse at 82% 0%,rgba(93,109,220,.16),transparent 36%),radial-gradient(ellipse at 4% 32%,rgba(46,189,157,.08),transparent 28%),var(--bg);color:var(--text);font-family:Manrope,system-ui,sans-serif;line-height:1.65}
+    a{color:inherit;text-decoration:none}
+    a:focus-visible,button:focus-visible{outline:2px solid var(--mint);outline-offset:4px}
+    .wrap{width:min(calc(100% - 40px),var(--max));margin-inline:auto}
+    .topbar{position:sticky;top:0;z-index:10;background:rgba(9,14,27,.82);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.04em;font-size:21px}
+    .brand-mark{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#a4aaff,#5de0c2);display:grid;place-items:center;color:#0b1020;font-family:"DM Mono",monospace;font-size:17px;font-weight:500}
+    .navlinks{display:flex;align-items:center;gap:26px;color:var(--muted);font-size:13px;font-weight:700}
+    .navlinks a:hover,.textlink:hover{color:var(--text)}
+    .navright{display:flex;align-items:center;gap:12px}
+    .lang{border:1px solid var(--line);background:transparent;color:var(--text);padding:8px 11px;border-radius:10px;font:700 12px Manrope;cursor:pointer}
+    .hero{padding:104px 0 84px;display:grid;grid-template-columns:1.25fr .75fr;align-items:center;gap:54px}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--mint);font:500 11px "DM Mono",monospace;letter-spacing:.13em;text-transform:uppercase}
+    .dot{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 16px var(--mint)}
+    h1{font-size:clamp(42px,6.3vw,74px);line-height:1.04;letter-spacing:-.065em;margin:23px 0 22px;max-width:760px}
+    .gradient{background:linear-gradient(100deg,#aab0ff 8%,#76e4ca 88%);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .lead{max-width:620px;color:var(--muted);font-size:17px;line-height:1.8;margin:0}
+    .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:12px;padding:13px 18px;font-size:13px;font-weight:800;transition:transform .18s ease,border-color .18s ease}
+    .btn:hover{transform:translateY(-2px)}
+    .btn.primary{background:linear-gradient(110deg,#a7adff,#71e3c6);color:#09111d}
+    .btn.secondary{border:1px solid var(--line);background:rgba(255,255,255,.025);color:var(--text)}
+    .hero-card{position:relative;border:1px solid var(--line);border-radius:24px;background:linear-gradient(145deg,rgba(24,36,60,.95),rgba(12,20,36,.94));padding:22px;box-shadow:0 30px 90px rgba(0,0,0,.24);transform:rotate(1deg)}
+    .window-top{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:15px;margin-bottom:20px}
+    .window-dots{display:flex;gap:6px}.window-dots i{width:8px;height:8px;border-radius:50%;background:#687590}.window-label{color:#7f8ba2;font:11px "DM Mono",monospace}
+    .code{font:12px/2 "DM Mono",monospace;color:#cbd5e7;white-space:pre-wrap}
+    .code .purple{color:#aab0ff}.code .green{color:#76e4c9}.code .dim{color:#74839e}
+    .terminal-foot{display:flex;justify-content:space-between;align-items:center;margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font:10px "DM Mono",monospace;color:#7f8ba2}
+    .section{padding:74px 0;border-top:1px solid var(--line)}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:30px}
+    .kicker{color:var(--mint);font:500 11px "DM Mono",monospace;letter-spacing:.14em;text-transform:uppercase}
+    h2{font-size:clamp(29px,4vw,42px);line-height:1.14;letter-spacing:-.05em;margin:10px 0 0}
+    .section-note{max-width:440px;color:var(--muted);font-size:13px;margin:0}
+    .projects{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .project{min-height:320px;border:1px solid var(--line);border-radius:19px;background:linear-gradient(150deg,rgba(20,31,52,.94),rgba(13,21,37,.96));padding:23px;display:flex;flex-direction:column;transition:transform .2s ease,border-color .2s ease}
+    .project:hover{transform:translateY(-4px);border-color:rgba(141,156,255,.48)}
+    .project-icon{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:rgba(141,156,255,.12);color:#b4bcff;font:500 17px "DM Mono",monospace;margin-bottom:22px}
+    .project:nth-child(2) .project-icon{background:rgba(112,225,192,.1);color:var(--mint)}
+    .project:nth-child(3) .project-icon{background:rgba(244,190,115,.1);color:#f4be73}
+    .project h3{font-size:18px;letter-spacing:-.03em;margin:0 0 10px}
+    .project p{font-size:13px;color:var(--muted);margin:0 0 18px;line-height:1.75}
+    .tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:20px}
+    .tag{font:10px "DM Mono",monospace;border:1px solid var(--line);color:#aab6cb;padding:5px 8px;border-radius:7px}
+    .project-link{margin-top:auto;color:#b9c0ff;font-size:12px;font-weight:800;display:inline-flex;align-items:center;gap:8px}
+    .project-link:hover{color:var(--mint)}
+    .note{border:1px solid var(--line);border-radius:16px;padding:20px 22px;background:rgba(255,255,255,.02);color:var(--muted);font-size:12px;margin-top:18px}
+    .note strong{color:var(--text)}
+    .services-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .service{border:1px solid var(--line);border-radius:16px;padding:20px;background:rgba(255,255,255,.018)}
+    .service b{display:block;font-size:14px;margin-bottom:7px}
+    .service span{font-size:12px;color:var(--muted);line-height:1.7}
+    .cta{margin:70px 0 80px;border:1px solid rgba(141,156,255,.24);border-radius:24px;padding:38px;background:radial-gradient(ellipse at 90% 0%,rgba(112,225,192,.12),transparent 40%),linear-gradient(120deg,rgba(27,39,66,.94),rgba(16,24,42,.96));display:flex;align-items:center;justify-content:space-between;gap:30px}
+    .cta h2{margin:0 0 10px}.cta p{margin:0;color:var(--muted);font-size:13px;max-width:550px}
+    footer{border-top:1px solid var(--line);padding:26px 0;color:#7f8ba2;font-size:11px}
+    .footer-row{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+    .textlink{color:#bdc5d6;font-weight:700}
+    @media(max-width:850px){.hero{grid-template-columns:1fr;gap:42px;padding-top:76px}.hero-card{max-width:560px;transform:none}.projects{grid-template-columns:1fr 1fr}.section-head{align-items:start;flex-direction:column}.cta{align-items:start;flex-direction:column}}
+    @media(max-width:600px){.wrap{width:min(calc(100% - 28px),var(--max))}.nav{height:66px}.navlinks{display:none}.hero{padding:66px 0 60px}h1{font-size:46px}.lead{font-size:15px}.projects,.services-strip{grid-template-columns:1fr}.project{min-height:unset}.section{padding:58px 0}.cta{padding:25px;margin:50px 0 60px}.actions .btn{width:100%}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="index.html" aria-label="w1zxt home"><span class="brand-mark">&lt;/&gt;</span><span>w1zxt</span></a>
+      <nav class="navlinks" aria-label="Main navigation">
+        <a href="#projects" data-ru="Проекты" data-en="Projects">Проекты</a>
+        <a href="#services" data-ru="Что делаю" data-en="What I do">Что делаю</a>
+        <a href="services.html" data-ru="Услуги и цены" data-en="Services & rates">Услуги и цены</a>
+      </nav>
+      <div class="navright">
+        <a class="textlink" href="https://github.com/w1zxt" target="_blank" rel="noreferrer">GitHub ↗</a>
+        <button class="lang" id="langToggle" type="button" aria-label="Switch language">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="wrap hero">
+      <div>
+        <div class="eyebrow"><span class="dot"></span><span data-ru="Python · автоматизация · боты" data-en="Python · automation · bots">Python · автоматизация · боты</span></div>
+        <h1 data-ru="Превращаю рутину<br>в <span class='gradient'>рабочие инструменты.</span>" data-en="Turning repetitive work<br>into <span class='gradient'>useful tools.</span>">Превращаю рутину<br>в <span class="gradient">рабочие инструменты.</span></h1>
+        <p class="lead" data-ru="Создаю небольшие Python-инструменты, Telegram-ботов и автоматизации. Здесь — мои проекты, подход к работе и способы связаться по задаче." data-en="I build small Python tools, Telegram bots and automations. Explore my projects, how I work and how to get in touch about a task.">Создаю небольшие Python-инструменты, Telegram-ботов и автоматизации. Здесь — мои проекты, подход к работе и способы связаться по задаче.</p>
+        <div class="actions">
+          <a class="btn primary" href="https://t.me/w1zxt1" target="_blank" rel="noreferrer" data-ru="Обсудить задачу ↗" data-en="Discuss a project ↗">Обсудить задачу ↗</a>
+          <a class="btn secondary" href="#projects" data-ru="Смотреть проекты ↓" data-en="Explore projects ↓">Смотреть проекты ↓</a>
+        </div>
+      </div>
+      <div class="hero-card" aria-label="Code illustration">
+        <div class="window-top"><div class="window-dots"><i></i><i></i><i></i></div><span class="window-label">automation.py</span></div>
+        <div class="code"><span class="dim"># make work a little easier</span>
+<span class="purple">def</span> build_solution(task):
+    steps = understand(task)
+    plan = <span class="green">make_it_simple</span>(steps)
+    result = implement(plan)
+
+    <span class="purple">return</span> test(result)</div>
+        <div class="terminal-foot"><span>PYTHON 3.11+</span><span class="green">● READY TO BUILD</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="kicker" data-ru="Избранное" data-en="Selected work">Избранное</div><h2 data-ru="Проекты в портфолио" data-en="Projects in the portfolio">Проекты в портфолио</h2></div>
+          <p class="section-note" data-ru="Небольшие самостоятельные проекты с открытым исходным кодом. Можно посмотреть реализацию, запустить локально и предложить улучшения." data-en="Independent open-source projects. Browse the implementation, run them locally and suggest improvements.">Небольшие самостоятельные проекты с открытым исходным кодом. Можно посмотреть реализацию, запустить локально и предложить улучшения.</p>
+        </div>
+        <div class="projects">
+          <article class="project">
+            <div class="project-icon">CSV</div>
+            <h3>CSVFixer</h3>
+            <p data-ru="Локальная очистка CSV и Excel: пробелы, пустые строки, дубликаты, нормализация заголовков и JSON-отчёт. Есть CLI и веб-интерфейс." data-en="Local CSV and Excel cleanup: whitespace, blank rows, duplicates, normalized headers and JSON reports. Includes a CLI and a web UI.">Локальная очистка CSV и Excel: пробелы, пустые строки, дубликаты, нормализация заголовков и JSON-отчёт. Есть CLI и веб-интерфейс.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Streamlit</span><span class="tag">XLSX</span></div>
+            <a class="project-link" href="https://github.com/w1zxt/csvfixer" target="_blank" rel="noreferrer" data-ru="Исходный код ↗" data-en="Source code ↗">Исходный код ↗</a>
+          </article>
+          <article class="project">
+            <div class="project-icon">YML</div>
+            <h3>Minecraft Config Doctor</h3>
+            <p data-ru="Офлайн-проверка YAML-конфигов плагинов Minecraft: синтаксис, повторяющиеся ключи, табы, пробелы и возможные секреты." data-en="Offline YAML checks for Minecraft plugin configs: syntax, duplicate keys, tabs, trailing whitespace and possible embedded secrets.">Офлайн-проверка YAML-конфигов плагинов Minecraft: синтаксис, повторяющиеся ключи, табы, пробелы и возможные секреты.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">PyYAML</span><span class="tag">CLI</span><span class="tag">JSON</span></div>
+            <a class="project-link" href="https://github.com/w1zxt/minecraft-config-doctor" target="_blank" rel="noreferrer" data-ru="Исходный код ↗" data-en="Source code ↗">Исходный код ↗</a>
+          </article>
+          <article class="project">
+            <div class="project-icon">BOT</div>
+            <h3>Telegram Order Bot</h3>
+            <p data-ru="Пример Telegram-магазина на aiogram и SQLite: каталог, корзина, оформление заявки и команды администратора. Оплата вручную, платёжный шлюз не подключён." data-en="A Telegram storefront example built with aiogram and SQLite: catalog, cart, checkout and admin commands. Orders are confirmed manually; no payment gateway is connected.">Пример Telegram-магазина на aiogram и SQLite: каталог, корзина, оформление заявки и команды администратора. Оплата вручную, платёжный шлюз не подключён.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">aiogram 3</span><span class="tag">SQLite</span><span class="tag">FSM</span></div>
+            <a class="project-link" href="https://github.com/w1zxt/telegram-order-bot" target="_blank" rel="noreferrer" data-ru="Исходный код ↗" data-en="Source code ↗">Исходный код ↗</a>
+          </article>
+        </div>
+        <div class="note"><strong data-ru="Прозрачно о статусе:" data-en="Project status:">Прозрачно о статусе:</strong> <span data-ru="это демонстрационные open-source проекты, а не отзывы или кейсы оплаченных клиентов. Все репозитории содержат инструкции и тесты." data-en="these are open-source demonstration projects, not paid-client case studies or testimonials. Each repository includes setup instructions and tests.">это демонстрационные open-source проекты, а не отзывы или кейсы оплаченных клиентов. Все репозитории содержат инструкции и тесты.</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="kicker" data-ru="Чем могу помочь" data-en="How I can help">Чем могу помочь</div><h2 data-ru="Небольшие задачи —<br>понятный результат" data-en="Small tasks,<br>clear outcomes">Небольшие задачи —<br>понятный результат</h2></div>
+          <p class="section-note" data-ru="Начинаю с короткого обсуждения: что должно происходить, какие есть входные данные и как проверить результат." data-en="I start with a short discussion: what should happen, what inputs are available and how to verify the result.">Начинаю с короткого обсуждения: что должно происходить, какие есть входные данные и как проверить результат.</p>
+        </div>
+        <div class="services-strip">
+          <div class="service"><b data-ru="Python-скрипты" data-en="Python scripts">Python-скрипты</b><span data-ru="Автоматизация повторяющихся действий, обработка файлов, небольшие утилиты." data-en="Automate repetitive tasks, process files and build small utilities.">Автоматизация повторяющихся действий, обработка файлов, небольшие утилиты.</span></div>
+          <div class="service"><b data-ru="Telegram-боты" data-en="Telegram bots">Telegram-боты</b><span data-ru="Заявки, меню, каталог, уведомления, простые сценарии для пользователей." data-en="Intake forms, menus, catalogs, notifications and simple user workflows.">Заявки, меню, каталог, уведомления, простые сценарии для пользователей.</span></div>
+          <div class="service"><b data-ru="CSV / Excel и конфиги" data-en="CSV / Excel and configs">CSV / Excel и конфиги</b><span data-ru="Очистка таблиц, конвертация форматов и диагностика YAML." data-en="Spreadsheet cleanup, format conversion and YAML diagnostics.">Очистка таблиц, конвертация форматов и диагностика YAML.</span></div>
+        </div>
+        <div class="actions"><a class="btn secondary" href="services.html" data-ru="Услуги и цены ↗" data-en="Services & rates ↗">Услуги и цены ↗</a></div>
+      </div>
+    </section>
+
+    <section class="wrap cta">
+      <div><h2 data-ru="Есть задача? Давай обсудим." data-en="Have a task? Let's talk.">Есть задача? Давай обсудим.</h2><p data-ru="Опиши, что нужно автоматизировать или исправить. Сначала уточним объём, сроки и стоимость — без неожиданных доплат." data-en="Tell me what you need automated or fixed. We'll agree on scope, timeline and price before work begins.">Опиши, что нужно автоматизировать или исправить. Сначала уточним объём, сроки и стоимость — без неожиданных доплат.</p></div>
+      <a class="btn primary" href="https://t.me/w1zxt1" target="_blank" rel="noreferrer">Telegram ↗</a>
+    </section>
+  </main>
+
+  <footer><div class="wrap footer-row"><span>© 2026 w1zxt · Python & automation</span><span><a class="textlink" href="https://github.com/w1zxt" target="_blank" rel="noreferrer">GitHub</a> · <a class="textlink" href="https://t.me/w1zxt1" target="_blank" rel="noreferrer">Telegram</a></span></div></footer>
+  <script>
+    (function(){
+      const button=document.getElementById("langToggle");
+      let lang="ru";
+      button.addEventListener("click",function(){
+        lang=lang==="ru"?"en":"ru";
+        document.documentElement.lang=lang;
+        document.querySelectorAll("[data-ru][data-en]").forEach(function(node){
+          node.innerHTML=node.getAttribute("data-"+lang);
+        });
+        button.textContent=lang==="ru"?"EN":"RU";
+        document.title=lang==="ru"?"w1zxt — Python, боты и автоматизация":"w1zxt — Python, bots & automation";
+      });
+    })();
+  </script>
+</body>
+</html>
