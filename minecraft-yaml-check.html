@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090e1b">
+  <meta name="description" content="Проверка YAML-конфигов Minecraft-плагинов: синтаксис, повторяющиеся ключи, табы, пробелы и подозрительные секреты. Возможности Minecraft Config Doctor.">
+  <meta property="og:title" content="Проверка YAML-конфигов Minecraft — Config Doctor">
+  <meta property="og:description" content="Офлайн-диагностика конфигураций Minecraft-плагинов на Python.">
+  <meta property="og:url" content="https://w1zxt.github.io/minecraft-yaml-check.html">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; upgrade-insecure-requests">
+  <link rel="canonical" href="https://w1zxt.github.io/minecraft-yaml-check.html">
+  <title>Проверка YAML-конфигов Minecraft — Config Doctor</title>
+  <style>
+    :root{color-scheme:dark;--bg:#090e1b;--text:#f2f5fb;--muted:#a3afc3;--line:rgba(176,194,225,.14);--mint:#70e1c0;--max:850px}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 82% 0%,rgba(93,109,220,.16),transparent 36%),var(--bg);color:var(--text);font:16px/1.8 system-ui,sans-serif}
+    a{color:#b9c0ff;text-decoration:none}a:hover{color:var(--mint)}.wrap{width:min(calc(100% - 32px),var(--max));margin:auto}
+    header{border-bottom:1px solid var(--line);padding:20px 0}header .wrap,footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    .brand{font-weight:800;color:var(--text);letter-spacing:-.04em}.eyebrow{margin-top:58px;color:var(--mint);font:12px monospace;letter-spacing:.13em;text-transform:uppercase}
+    h1{font-size:clamp(36px,6vw,58px);line-height:1.08;letter-spacing:-.055em;margin:15px 0 20px}
+    h2{font-size:23px;letter-spacing:-.035em;margin:36px 0 10px}p,li{color:var(--muted)}strong{color:var(--text)}
+    .lead{font-size:18px}.panel{margin:24px 0;padding:20px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.025)}
+    pre{overflow:auto;padding:16px;border-radius:12px;background:#060a13;border:1px solid var(--line);color:#d7e1f3;font:13px/1.7 ui-monospace,monospace}
+    code{font-family:ui-monospace,monospace;color:#c6cdfc}.actions{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 60px}
+    .btn{display:inline-flex;padding:12px 16px;border-radius:11px;background:linear-gradient(110deg,#a7adff,#71e3c6);color:#09111d;font-weight:800}
+    .btn.secondary{background:transparent;border:1px solid var(--line);color:var(--text)}
+    footer{border-top:1px solid var(--line);padding:24px 0;color:#7f8ba2;font-size:12px}
+  </style>
+</head>
+<body>
+  <header><div class="wrap"><a class="brand" href="/">w1zxt / portfolio</a><a href="/">← На главную</a></div></header>
+  <main class="wrap">
+    <div class="eyebrow">Minecraft · YAML · Python · Diagnostics</div>
+    <h1>Как проверить YAML-конфиг Minecraft-плагина</h1>
+    <p class="lead">Minecraft Config Doctor — офлайн-инструмент, который проверяет YAML-файлы плагинов и показывает распространённые ошибки с указанием файлов и строк.</p>
+
+    <div class="panel"><strong>Без подключения к серверу:</strong> инструмент читает конфигурационные файлы локально, не запускает код плагинов и не подключается к Minecraft-серверу.</div>
+
+    <h2>Какие проблемы он ищет</h2>
+    <ul>
+      <li>Ошибки синтаксиса YAML.</li>
+      <li>Повторяющиеся ключи в словарях — с номерами строк.</li>
+      <li>Табы в отступах и пробелы в конце строк.</li>
+      <li>Пустые файлы и неожиданный тип корневого документа.</li>
+      <li>Значения, которые могут выглядеть как встроенные пароли или токены.</li>
+      <li>Отчёт в терминале и JSON для последующей обработки.</li>
+    </ul>
+
+    <h2>Пример запуска</h2>
+    <p>Нужен Python 3.11 или новее:</p>
+    <pre>git clone https://github.com/w1zxt/minecraft-config-doctor.git
+cd minecraft-config-doctor
+python -m venv .venv
+pip install -e .</pre>
+    <p>Проверка каталога плагинов с сохранением JSON-отчёта:</p>
+    <pre>mc-config-doctor ./plugins --json report.json</pre>
+    <p>Проверка одного файла:</p>
+    <pre>mc-config-doctor plugins/Essentials/config.yml</pre>
+    <p>Завершать проверку с ошибкой также при предупреждениях:</p>
+    <pre>mc-config-doctor ./plugins --strict</pre>
+
+    <h2>Ограничения</h2>
+    <ul>
+      <li>Это общий анализатор качества YAML, а не полная проверка схемы каждого плагина и каждой версии.</li>
+      <li>Пользовательские YAML-теги плагинов могут отмечаться как ошибки разбора; инструмент не исполняет их.</li>
+      <li>Отсутствие ошибок YAML не гарантирует, что значения настроек логически верны или совместимы с сервером.</li>
+      <li>Перед изменением рабочего сервера сделайте резервную копию и проверьте конфиг в тестовой среде.</li>
+    </ul>
+
+    <div class="panel"><strong>Нужна помощь с конфигом?</strong><p>Можно обсудить проверку одного или нескольких YAML-файлов, найти типовые ошибки и подготовить отчёт. Для диагностики не нужны пароль от панели или доступ к серверу.</p></div>
+    <div class="actions">
+      <a class="btn" href="https://github.com/w1zxt/minecraft-config-doctor" target="_blank" rel="noopener noreferrer">Исходный код Config Doctor ↗</a>
+      <a class="btn secondary" href="https://github.com/w1zxt/w1zxt.github.io/issues/new?template=project-request.yml" target="_blank" rel="noopener noreferrer">Описать задачу ↗</a>
+    </div>
+  </main>
+  <footer><div class="wrap"><span>© 2026 w1zxt</span><a href="https://github.com/w1zxt" target="_blank" rel="noopener noreferrer">GitHub profile</a></div></footer>
+</body>
+</html>
