@@ -3,186 +3,112 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; form-action 'self'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="theme-color" content="#0b1020">
-  <meta name="description" content="Портфолио w1zxt: Python-скрипты, Telegram- и Discord-боты, автоматизация, CSV/Excel и PDF-инструменты.">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Портфолио w1zxt: адаптивные сайты, Telegram-боты, Python и автоматизация.">
   <meta property="og:title" content="w1zxt — Python & Automation">
   <meta property="og:description" content="Python-инструменты, Telegram- и Discord-боты, обработка таблиц и автоматизация. Посмотрите открытые проекты.">
   <meta property="og:type" content="website">
-  <title>w1zxt — Python, боты и автоматизация</title>
+  <title>w1zxt — сайты, боты и автоматизация</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <style>
-    :root{color-scheme:dark;--bg:#090e1b;--panel:#10182a;--panel2:#131f34;--text:#f2f5fb;--muted:#a3afc3;--line:rgba(176,194,225,.14);--accent:#8d9cff;--mint:#70e1c0;--max:1120px}
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{margin:0;background:radial-gradient(ellipse at 82% 0%,rgba(93,109,220,.16),transparent 36%),radial-gradient(ellipse at 4% 32%,rgba(46,189,157,.08),transparent 28%),var(--bg);color:var(--text);font-family:Manrope,system-ui,sans-serif;line-height:1.65}
-    a{color:inherit;text-decoration:none}
-    a:focus-visible,button:focus-visible{outline:2px solid var(--mint);outline-offset:4px}
-    .wrap{width:min(calc(100% - 40px),var(--max));margin-inline:auto}
-    .topbar{position:sticky;top:0;z-index:10;background:rgba(9,14,27,.82);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
-    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
-    .brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.04em;font-size:21px}
-    .brand-mark{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#a4aaff,#5de0c2);display:grid;place-items:center;color:#0b1020;font-family:"DM Mono",monospace;font-size:17px;font-weight:500}
-    .navlinks{display:flex;align-items:center;gap:26px;color:var(--muted);font-size:13px;font-weight:700}
-    .navlinks a:hover,.textlink:hover{color:var(--text)}
-    .navright{display:flex;align-items:center;gap:12px}
-    .lang{border:1px solid var(--line);background:transparent;color:var(--text);padding:8px 11px;border-radius:10px;font:700 12px Manrope;cursor:pointer}
-    .hero{padding:104px 0 84px;display:grid;grid-template-columns:1.25fr .75fr;align-items:center;gap:54px}
-    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--mint);font:500 11px "DM Mono",monospace;letter-spacing:.13em;text-transform:uppercase}
-    .dot{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 16px var(--mint)}
-    h1{font-size:clamp(42px,6.3vw,74px);line-height:1.04;letter-spacing:-.065em;margin:23px 0 22px;max-width:760px}
-    .gradient{background:linear-gradient(100deg,#aab0ff 8%,#76e4ca 88%);-webkit-background-clip:text;background-clip:text;color:transparent}
-    .lead{max-width:620px;color:var(--muted);font-size:17px;line-height:1.8;margin:0}
-    .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
-    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:12px;padding:13px 18px;font-size:13px;font-weight:800;transition:transform .18s ease,border-color .18s ease}
-    .btn:hover{transform:translateY(-2px)}
-    .btn.primary{background:linear-gradient(110deg,#a7adff,#71e3c6);color:#09111d}
-    .btn.secondary{border:1px solid var(--line);background:rgba(255,255,255,.025);color:var(--text)}
-    .hero-card{position:relative;border:1px solid var(--line);border-radius:24px;background:linear-gradient(145deg,rgba(24,36,60,.95),rgba(12,20,36,.94));padding:22px;box-shadow:0 30px 90px rgba(0,0,0,.24);transform:rotate(1deg)}
-    .window-top{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:15px;margin-bottom:20px}
-    .window-dots{display:flex;gap:6px}.window-dots i{width:8px;height:8px;border-radius:50%;background:#687590}.window-label{color:#7f8ba2;font:11px "DM Mono",monospace}
-    .code{font:12px/2 "DM Mono",monospace;color:#cbd5e7;white-space:pre-wrap}
-    .code .purple{color:#aab0ff}.code .green{color:#76e4c9}.code .dim{color:#74839e}
-    .terminal-foot{display:flex;justify-content:space-between;align-items:center;margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font:10px "DM Mono",monospace;color:#7f8ba2}
-    .section{padding:74px 0;border-top:1px solid var(--line)}
-    .section-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:30px}
-    .kicker{color:var(--mint);font:500 11px "DM Mono",monospace;letter-spacing:.14em;text-transform:uppercase}
-    h2{font-size:clamp(29px,4vw,42px);line-height:1.14;letter-spacing:-.05em;margin:10px 0 0}
-    .section-note{max-width:440px;color:var(--muted);font-size:13px;margin:0}
-    .projects{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-    .project{min-height:320px;border:1px solid var(--line);border-radius:19px;background:linear-gradient(150deg,rgba(20,31,52,.94),rgba(13,21,37,.96));padding:23px;display:flex;flex-direction:column;transition:transform .2s ease,border-color .2s ease}
-    .project:hover{transform:translateY(-4px);border-color:rgba(141,156,255,.48)}
-    .project-icon{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:rgba(141,156,255,.12);color:#b4bcff;font:500 17px "DM Mono",monospace;margin-bottom:22px}
-    .project:nth-child(2) .project-icon{background:rgba(112,225,192,.1);color:var(--mint)}
-    .project:nth-child(3) .project-icon{background:rgba(244,190,115,.1);color:#f4be73}
-    .project h3{font-size:18px;letter-spacing:-.03em;margin:0 0 10px}
-    .project p{font-size:13px;color:var(--muted);margin:0 0 18px;line-height:1.75}
-    .tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:20px}
-    .tag{font:10px "DM Mono",monospace;border:1px solid var(--line);color:#aab6cb;padding:5px 8px;border-radius:7px}
-    .project-link{margin-top:auto;color:#b9c0ff;font-size:12px;font-weight:800;display:inline-flex;align-items:center;gap:8px}
-    .project-link:hover{color:var(--mint)}
-    .note{border:1px solid var(--line);border-radius:16px;padding:20px 22px;background:rgba(255,255,255,.02);color:var(--muted);font-size:12px;margin-top:18px}
-    .note strong{color:var(--text)}
-    .services-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-    .service{border:1px solid var(--line);border-radius:16px;padding:20px;background:rgba(255,255,255,.018)}
-    .service b{display:block;font-size:14px;margin-bottom:7px}
-    .service span{font-size:12px;color:var(--muted);line-height:1.7}
-    .cta{margin:70px 0 80px;border:1px solid rgba(141,156,255,.24);border-radius:24px;padding:38px;background:radial-gradient(ellipse at 90% 0%,rgba(112,225,192,.12),transparent 40%),linear-gradient(120deg,rgba(27,39,66,.94),rgba(16,24,42,.96));display:flex;align-items:center;justify-content:space-between;gap:30px}
-    .cta h2{margin:0 0 10px}.cta p{margin:0;color:var(--muted);font-size:13px;max-width:550px}
-    footer{border-top:1px solid var(--line);padding:26px 0;color:#7f8ba2;font-size:11px}
-    .footer-row{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
-    .textlink{color:#bdc5d6;font-weight:700}
-    @media(max-width:850px){.hero{grid-template-columns:1fr;gap:42px;padding-top:76px}.hero-card{max-width:560px;transform:none}.projects{grid-template-columns:1fr 1fr}.section-head{align-items:start;flex-direction:column}.cta{align-items:start;flex-direction:column}}
-    @media(max-width:600px){.wrap{width:min(calc(100% - 28px),var(--max))}.nav{height:66px}.navlinks{display:none}.hero{padding:66px 0 60px}h1{font-size:46px}.lead{font-size:15px}.projects,.services-strip{grid-template-columns:1fr}.project{min-height:unset}.section{padding:58px 0}.cta{padding:25px;margin:50px 0 60px}.actions .btn{width:100%}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
-  </style>
+  <link rel="stylesheet" href="assets/monochrome.css">
 </head>
-<body data-title-ru="w1zxt — Python, боты и автоматизация" data-title-en="w1zxt — Python, bots & automation">
-  <header class="topbar">
-    <div class="wrap nav">
-      <a class="brand" href="index.html" aria-label="w1zxt home"><span class="brand-mark">&lt;/&gt;</span><span>w1zxt</span></a>
-      <nav class="navlinks" aria-label="Main navigation">
-        <a href="#projects" data-ru="Проекты" data-en="Projects">Проекты</a>
-        <a href="#services" data-ru="Что делаю" data-en="What I do">Что делаю</a>
-        <a href="services.html" data-ru="Услуги и цены" data-en="Services & rates">Услуги и цены</a>
-      </nav>
-      <div class="navright">
-        <a class="textlink" href="https://github.com/w1zxt" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-        <button class="lang" id="langToggle" type="button" aria-label="Switch language">EN</button>
-      </div>
+<body id="top" class="home" data-title-ru="w1zxt — сайты, боты и автоматизация" data-title-en="w1zxt — websites, bots & automation">
+  <a href="#main" class="skip"><span data-ru="К содержанию" data-en="Skip to content">К содержанию</span></a>
+  <header class="topbar"><div class="wrap nav">
+    <a class="brand" href="index.html"><img src="assets/favicon.svg" width="32" height="32" alt=""><span>w1zxt<span class="brand-period">.</span></span></a>
+    <nav id="site-nav" class="navlinks" aria-label="Навигация / Navigation"><a href="#top"><span data-ru="Главная" data-en="Home">Главная</span></a><a href="#projects"><span data-ru="Проекты" data-en="Projects">Проекты</span></a><a href="services.html"><span data-ru="Услуги и цены" data-en="Services & rates">Услуги и цены</span></a></nav>
+    <div class="navright">
+      <a class="github-nav" href="https://github.com/w1zxt" target="_blank" rel="noopener noreferrer">GitHub →</a>
+      <button class="lang" id="langToggle" type="button" aria-label="Switch to English">EN</button>
+      <button class="menu" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Открыть меню"><span></span><span></span></button>
     </div>
-  </header>
+  </div></header>
 
-  <main>
-    <section class="wrap hero">
-      <div>
-        <div class="eyebrow"><span class="dot"></span><span data-ru="Python · автоматизация · боты" data-en="Python · automation · bots">Python · автоматизация · боты</span></div>
-        <h1><span data-ru="Превращаю рутину" data-en="Turning repetitive work">Превращаю рутину</span><br><span class="gradient" data-ru="в рабочие инструменты." data-en="into useful tools.">в рабочие инструменты.</span></h1>
-        <p class="lead" data-ru="Создаю небольшие Python-инструменты, Telegram-ботов и автоматизации. Здесь — мои проекты, подход к работе и способы связаться по задаче." data-en="I build small Python tools, Telegram bots and automations. Explore my projects, how I work and how to get in touch about a task.">Создаю небольшие Python-инструменты, Telegram-ботов и автоматизации. Здесь — мои проекты, подход к работе и способы связаться по задаче.</p>
+  <main id="main">
+    <section class="hero" aria-labelledby="headline">
+      <div class="wrap hero-copy">
+        <div class="eyebrow"><span class="dot"></span><span data-ru="Независимый разработчик" data-en="Independent developer">Независимый разработчик</span></div>
+        <h1 id="headline"><span data-ru="Сайты. Боты." data-en="Websites. Bots.">Сайты. Боты.</span> <span class="ink-muted" data-ru="Автоматизация." data-en="Automation.">Автоматизация.</span></h1>
+        <p class="lead" data-ru="Собираю адаптивные сайты, Telegram-ботов и Python-инструменты, которые убирают ручную работу." data-en="I build responsive websites, Telegram bots and Python tools that cut out manual work.">Собираю адаптивные сайты, Telegram-ботов и Python-инструменты, которые убирают ручную работу.</p>
         <div class="actions">
-          <a class="btn primary" href="https://github.com/w1zxt/w1zxt.github.io/issues/new?template=project-request.yml" target="_blank" rel="noopener noreferrer" data-ru="Оставить запрос ↗" data-en="Submit a request ↗">Оставить запрос ↗</a>
-          <a class="btn secondary" href="#projects" data-ru="Смотреть проекты ↓" data-en="Explore projects ↓">Смотреть проекты ↓</a>
+          <a class="btn primary" href="#contact"><span data-ru="Обсудить задачу" data-en="Discuss a project">Обсудить задачу</span> <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M3 13 13 3M5 3h8v8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="btn secondary" href="#projects"><span data-ru="Смотреть проекты" data-en="Explore projects">Смотреть проекты</span> <span aria-hidden="true">↓</span></a>
         </div>
       </div>
-      <div class="hero-card" aria-label="Code illustration">
-        <div class="window-top"><div class="window-dots"><i></i><i></i><i></i></div><span class="window-label">automation.py</span></div>
-        <div class="code"><span class="dim"># make work a little easier</span>
-<span class="purple">def</span> build_solution(task):
-    steps = understand(task)
-    plan = <span class="green">make_it_simple</span>(steps)
-    result = implement(plan)
-
-    <span class="purple">return</span> test(result)</div>
-        <div class="terminal-foot"><span>PYTHON 3.11+</span><span class="green">● READY TO BUILD</span></div>
-      </div>
+      <div class="wrap"><figure class="hero-art" aria-hidden="true">
+        <figcaption class="art-caption"><span>W1ZXT / DEV</span><span>FIG. 01 — SIGNAL</span></figcaption>
+        <div class="orbit"><img src="assets/signal.svg" width="900" height="420" alt="" fetchpriority="high"></div>
+        <div class="art-bottom"><span>WEB / BOTS / CODE</span><span>01 — 03</span></div>
+      </figure></div>
     </section>
 
-    <section class="section" id="projects">
+    <section class="section work" id="projects">
       <div class="wrap">
-        <div class="section-head">
+        <div class="section-head" data-reveal>
           <div><div class="kicker" data-ru="Избранное" data-en="Selected work">Избранное</div><h2 data-ru="Проекты в портфолио" data-en="Projects in the portfolio">Проекты в портфолио</h2></div>
           <p class="section-note" data-ru="Небольшие самостоятельные проекты с открытым исходным кодом. Можно посмотреть реализацию, запустить локально и предложить улучшения." data-en="Independent open-source projects. Browse the implementation, run them locally and suggest improvements.">Небольшие самостоятельные проекты с открытым исходным кодом. Можно посмотреть реализацию, запустить локально и предложить улучшения.</p>
         </div>
         <div class="projects">
-          <article class="project">
-            <div class="project-icon">CSV</div>
+          <article class="project featured" data-reveal>
+            <div class="project-art sheet" aria-hidden="true"><div class="project-icon">01 / DATA</div><div class="mini-window"><span>cleaned.csv</span><div class="cells"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
             <h3>CSVFixer</h3>
             <p data-ru="Локальная очистка CSV и Excel: пробелы, пустые строки, дубликаты, нормализация заголовков и JSON-отчёт. Есть CLI и веб-интерфейс." data-en="Local CSV and Excel cleanup: whitespace, blank rows, duplicates, normalized headers and JSON reports. Includes a CLI and a web UI.">Локальная очистка CSV и Excel: пробелы, пустые строки, дубликаты, нормализация заголовков и JSON-отчёт. Есть CLI и веб-интерфейс.</p>
             <div class="tags"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Streamlit</span><span class="tag">XLSX</span></div>
-            <a class="project-link" href="https://github.com/w1zxt/csvfixer" target="_blank" rel="noopener noreferrer" data-ru="Исходный код ↗" data-en="Source code ↗">Исходный код ↗</a>
-            <a class="project-link" href="csv-excel-cleanup.html" data-ru="Как работает ↗" data-en="How it works ↗">Как работает ↗</a>
+            <a class="project-link" href="https://github.com/w1zxt/csvfixer" target="_blank" rel="noopener noreferrer" data-ru="Исходный код →" data-en="Source code →">Исходный код →</a>
+            <a class="project-link" href="csv-excel-cleanup.html" data-ru="Как работает →" data-en="How it works →">Как работает →</a>
           </article>
-          <article class="project">
-            <div class="project-icon">YML</div>
+          <article class="project featured" data-reveal>
+            <div class="project-art config" aria-hidden="true"><div class="project-icon">02 / CONFIG</div><div class="mini-window"><span>config.yml</span><div class="terminal-lines"><i></i><i></i><i></i><i></i></div></div></div>
             <h3>Minecraft Config Doctor</h3>
             <p data-ru="Офлайн-проверка YAML-конфигов плагинов Minecraft: синтаксис, повторяющиеся ключи, табы, пробелы и возможные секреты." data-en="Offline YAML checks for Minecraft plugin configs: syntax, duplicate keys, tabs, trailing whitespace and possible embedded secrets.">Офлайн-проверка YAML-конфигов плагинов Minecraft: синтаксис, повторяющиеся ключи, табы, пробелы и возможные секреты.</p>
             <div class="tags"><span class="tag">Python</span><span class="tag">PyYAML</span><span class="tag">CLI</span><span class="tag">JSON</span></div>
-            <a class="project-link" href="https://github.com/w1zxt/minecraft-config-doctor" target="_blank" rel="noopener noreferrer" data-ru="Исходный код ↗" data-en="Source code ↗">Исходный код ↗</a>
-            <a class="project-link" href="minecraft-yaml-check.html" data-ru="Как работает ↗" data-en="How it works ↗">Как работает ↗</a>
+            <a class="project-link" href="https://github.com/w1zxt/minecraft-config-doctor" target="_blank" rel="noopener noreferrer" data-ru="Исходный код →" data-en="Source code →">Исходный код →</a>
+            <a class="project-link" href="minecraft-yaml-check.html" data-ru="Как работает →" data-en="How it works →">Как работает →</a>
           </article>
-          <article class="project">
+          <article class="project" data-reveal>
             <div class="project-icon">BOT</div>
             <h3>Telegram Order Bot</h3>
             <p data-ru="Пример Telegram-магазина на aiogram и SQLite: каталог, корзина, оформление заявки и команды администратора. Оплата вручную, платёжный шлюз не подключён." data-en="A Telegram storefront example built with aiogram and SQLite: catalog, cart, checkout and admin commands. Orders are confirmed manually; no payment gateway is connected.">Пример Telegram-магазина на aiogram и SQLite: каталог, корзина, оформление заявки и команды администратора. Оплата вручную, платёжный шлюз не подключён.</p>
             <div class="tags"><span class="tag">Python</span><span class="tag">aiogram 3</span><span class="tag">SQLite</span><span class="tag">FSM</span></div>
-            <a class="project-link" href="https://github.com/w1zxt/telegram-order-bot" target="_blank" rel="noopener noreferrer" data-ru="Исходный код ↗" data-en="Source code ↗">Исходный код ↗</a>
+            <a class="project-link" href="https://github.com/w1zxt/telegram-order-bot" target="_blank" rel="noopener noreferrer" data-ru="Исходный код →" data-en="Source code →">Исходный код →</a>
           </article>
 
-          <article class="project">
+          <article class="project" data-reveal>
             <div class="project-icon">Q&A</div>
             <h3>Stream Question Bot</h3>
             <p data-ru="Telegram-бот для сбора вопросов зрителей эфира: SQLite, удаление точных повторов, отправка ведущему и команды управления списком." data-en="Telegram bot for collecting live-stream questions: SQLite storage, exact duplicate filtering, host notifications and list-management commands.">Telegram-бот для сбора вопросов зрителей эфира: SQLite, удаление точных повторов, отправка ведущему и команды управления списком.</p>
             <div class="tags"><span class="tag">Python</span><span class="tag">aiogram 3</span><span class="tag">SQLite</span></div>
-            <a class="project-link" href="https://github.com/w1zxt/stream-question-bot" target="_blank" rel="noopener noreferrer">Исходный код ↗</a>
+            <a class="project-link" href="https://github.com/w1zxt/stream-question-bot" target="_blank" rel="noopener noreferrer" data-ru="Исходный код →" data-en="Source code →">Исходный код →</a>
           </article>
-          <article class="project">
+          <article class="project" data-reveal>
             <div class="project-icon">TG</div>
             <h3>Telegram File Gate</h3>
             <p data-ru="Бот проверяет подписку на Telegram-канал и после подтверждения выдаёт файл или HTTPS-ссылку." data-en="Checks Telegram channel membership and delivers a configured file or HTTPS link after verification.">Бот проверяет подписку на Telegram-канал и после подтверждения выдаёт файл или HTTPS-ссылку.</p>
             <div class="tags"><span class="tag">Python</span><span class="tag">aiogram 3</span><span class="tag">Bot API</span></div>
-            <a class="project-link" href="https://github.com/w1zxt/telegram-file-gate" target="_blank" rel="noopener noreferrer">Исходный код ↗</a>
+            <a class="project-link" href="https://github.com/w1zxt/telegram-file-gate" target="_blank" rel="noopener noreferrer" data-ru="Исходный код →" data-en="Source code →">Исходный код →</a>
           </article>
-          <article class="project">
+          <article class="project" data-reveal>
             <div class="project-icon">DS</div>
             <h3>Discord Ticket Bot</h3>
             <p data-ru="Создаёт приватные каналы поддержки для пользователя и команды, проверяет роль поддержки и закрывает тикеты." data-en="Creates private support channels, checks staff roles and lets authorized staff close tickets.">Создаёт приватные каналы поддержки для пользователя и команды, проверяет роль поддержки и закрывает тикеты.</p>
             <div class="tags"><span class="tag">Python</span><span class="tag">discord.py</span><span class="tag">Discord API</span></div>
-            <a class="project-link" href="https://github.com/w1zxt/discord-ticket-bot" target="_blank" rel="noopener noreferrer">Исходный код ↗</a>
+            <a class="project-link" href="https://github.com/w1zxt/discord-ticket-bot" target="_blank" rel="noopener noreferrer" data-ru="Исходный код →" data-en="Source code →">Исходный код →</a>
           </article>
-          <article class="project">
+          <article class="project" data-reveal>
             <div class="project-icon">XLS</div>
             <h3>Excel Merge</h3>
             <p data-ru="Объединяет несколько XLSX-файлов с одинаковыми заголовками в одну таблицу, проверяя структуру и не перезаписывая результат." data-en="Combines multiple XLSX files with matching headers into one workbook, validating structure and avoiding accidental overwrites.">Объединяет несколько XLSX-файлов с одинаковыми заголовками в одну таблицу, проверяя структуру и не перезаписывая результат.</p>
             <div class="tags"><span class="tag">Python</span><span class="tag">openpyxl</span><span class="tag">Excel</span></div>
-            <a class="project-link" href="https://github.com/w1zxt/excel-merge" target="_blank" rel="noopener noreferrer">Исходный код ↗</a>
+            <a class="project-link" href="https://github.com/w1zxt/excel-merge" target="_blank" rel="noopener noreferrer" data-ru="Исходный код →" data-en="Source code →">Исходный код →</a>
           </article>
-          <article class="project">
+          <article class="project" data-reveal>
             <div class="project-icon">PDF</div>
             <h3>PDF Toolbox</h3>
             <p data-ru="Консольная утилита для объединения PDF и извлечения выбранных страниц локально, без отправки документов на сторонний сервер." data-en="A local CLI utility to merge PDFs and extract selected pages without uploading documents to a third-party service.">Консольная утилита для объединения PDF и извлечения выбранных страниц локально, без отправки документов на сторонний сервер.</p>
             <div class="tags"><span class="tag">Python</span><span class="tag">pypdf</span><span class="tag">CLI</span></div>
-            <a class="project-link" href="https://github.com/w1zxt/pdf-toolbox" target="_blank" rel="noopener noreferrer">Исходный код ↗</a>
+            <a class="project-link" href="https://github.com/w1zxt/pdf-toolbox" target="_blank" rel="noopener noreferrer" data-ru="Исходный код →" data-en="Source code →">Исходный код →</a>
           </article>
         </div>
         <div class="note"><strong data-ru="Прозрачно о статусе:" data-en="Project status:">Прозрачно о статусе:</strong> <span data-ru="это демонстрационные open-source проекты, а не отзывы или кейсы оплаченных клиентов. Все репозитории содержат инструкции и тесты." data-en="these are open-source demonstration projects, not paid-client case studies or testimonials. Each repository includes setup instructions and tests.">это демонстрационные open-source проекты, а не отзывы или кейсы оплаченных клиентов. Все репозитории содержат инструкции и тесты.</span></div>
@@ -191,26 +117,27 @@
 
     <section class="section" id="services">
       <div class="wrap">
-        <div class="section-head">
+        <div class="section-head" data-reveal>
           <div><div class="kicker" data-ru="Чем могу помочь" data-en="How I can help">Чем могу помочь</div><h2 data-ru="Небольшие задачи — понятный результат" data-en="Small tasks, clear outcomes">Небольшие задачи —<br>понятный результат</h2></div>
           <p class="section-note" data-ru="Начинаю с короткого обсуждения: что должно происходить, какие есть входные данные и как проверить результат." data-en="I start with a short discussion: what should happen, what inputs are available and how to verify the result.">Начинаю с короткого обсуждения: что должно происходить, какие есть входные данные и как проверить результат.</p>
         </div>
-        <div class="services-strip">
+        <div class="services-strip" data-reveal>
+          <div class="service"><b data-ru="Сайты и вёрстка" data-en="Websites & front end">Сайты и вёрстка</b><span data-ru="Лендинги и адаптивные страницы по готовому макету." data-en="Landing pages and responsive layouts from supplied designs.">Лендинги и адаптивные страницы по готовому макету.</span></div>
           <div class="service"><b data-ru="Python-скрипты" data-en="Python scripts">Python-скрипты</b><span data-ru="Автоматизация повторяющихся действий, обработка файлов, небольшие утилиты." data-en="Automate repetitive tasks, process files and build small utilities.">Автоматизация повторяющихся действий, обработка файлов, небольшие утилиты.</span></div>
           <div class="service"><b data-ru="Telegram-боты" data-en="Telegram bots">Telegram-боты</b><span data-ru="Заявки, меню, каталог, уведомления, простые сценарии для пользователей." data-en="Intake forms, menus, catalogs, notifications and simple user workflows.">Заявки, меню, каталог, уведомления, простые сценарии для пользователей.</span></div>
           <div class="service"><b data-ru="CSV / Excel и конфиги" data-en="CSV / Excel and configs">CSV / Excel и конфиги</b><span data-ru="Очистка таблиц, конвертация форматов и диагностика YAML." data-en="Spreadsheet cleanup, format conversion and YAML diagnostics.">Очистка таблиц, конвертация форматов и диагностика YAML.</span></div>
         </div>
-        <div class="actions"><a class="btn secondary" href="services.html" data-ru="Услуги и цены ↗" data-en="Services & rates ↗">Услуги и цены ↗</a></div>
+        <div class="actions"><a class="btn secondary" href="services.html" data-ru="Услуги и цены →" data-en="Services & rates →">Услуги и цены →</a></div>
       </div>
     </section>
 
-    <section class="wrap cta">
-      <div><h2 data-ru="Есть задача? Опиши её." data-en="Have a task? Describe it.">Есть задача? Опиши её.</h2><p data-ru="Опиши, что нужно автоматизировать или исправить. Запрос будет публичным, поэтому не указывай личные данные и секреты." data-en="Describe what you need automated or fixed. The request will be public, so do not include personal data or secrets.">Опиши, что нужно автоматизировать или исправить. Запрос будет публичным, поэтому не указывай личные данные и секреты.</p></div>
-      <a class="btn primary" href="https://github.com/w1zxt/w1zxt.github.io/issues/new?template=project-request.yml" target="_blank" rel="noopener noreferrer">Оставить запрос ↗</a>
+    <section class="wrap cta" id="contact" data-reveal>
+      <div><h2 data-ru="Есть задача? Опиши её." data-en="Have a task? Describe it.">Есть задача? Опиши её.</h2><p data-ru="Коротко расскажи, что нужно сделать. Запрос на GitHub увидят все, поэтому не добавляй личные данные и пароли." data-en="Briefly describe what you need. GitHub requests are public: do not include personal information or passwords.">Коротко расскажи, что нужно сделать. Запрос на GitHub увидят все, поэтому не добавляй личные данные и пароли.</p></div>
+      <a class="btn primary" href="https://github.com/w1zxt/w1zxt.github.io/issues/new?template=project-request.yml" target="_blank" rel="noopener noreferrer" data-ru="Оставить запрос →" data-en="Open a request →">Оставить запрос →</a>
     </section>
   </main>
 
-  <footer><div class="wrap footer-row"><span>© 2026 w1zxt · Python & automation</span><span><a class="textlink" href="https://github.com/w1zxt" target="_blank" rel="noopener noreferrer">GitHub</a> · <a class="textlink" href="https://github.com/w1zxt/w1zxt.github.io/issues/new?template=project-request.yml" target="_blank" rel="noopener noreferrer">Запрос на GitHub</a></span></div></footer>
+  <footer><div class="wrap footer-row"><span>© 2026 w1zxt · Python & automation</span><span><a class="textlink" href="https://github.com/w1zxt" target="_blank" rel="noopener noreferrer">GitHub</a> · <a class="textlink" href="https://github.com/w1zxt/w1zxt.github.io/issues/new?template=project-request.yml" target="_blank" rel="noopener noreferrer" data-ru="Запрос на GitHub" data-en="GitHub request">Запрос на GitHub</a></span></div></footer>
     <script src="assets/site.js" defer></script>
 </body>
 </html>

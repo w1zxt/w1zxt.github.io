@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420" fill="none">
+  <defs>
+    <linearGradient id="metal" x1="120" y1="45" x2="760" y2="380" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#505050"/><stop offset=".26" stop-color="#bfbfbf"/><stop offset=".44" stop-color="#fafafa"/><stop offset=".57" stop-color="#666"/><stop offset=".75" stop-color="#e6e6e6"/><stop offset="1" stop-color="#555"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop stop-color="#888" stop-opacity=".48"/><stop offset="1" stop-color="#555" stop-opacity="0"/>
+    </radialGradient>
+    <ellipse id="ring" cx="450" cy="210" rx="276" ry="80"/>
+  </defs>
+  <ellipse cx="450" cy="213" rx="385" ry="186" fill="url(#halo)"/>
+  <path d="M95 210h710M450 16v388" stroke="#888" stroke-opacity=".23" stroke-dasharray="2 7"/>
+  <circle cx="450" cy="210" r="178" stroke="#888" stroke-opacity=".18"/>
+  <circle cx="450" cy="210" r="151" stroke="#888" stroke-opacity=".13"/>
+  <g stroke="url(#metal)" stroke-width="2.1">
+    <use href="#ring" transform="rotate(-36 450 210)"/><use href="#ring" transform="rotate(-30 450 210)"/><use href="#ring" transform="rotate(-24 450 210)"/>
+    <use href="#ring" transform="rotate(-18 450 210)"/><use href="#ring" transform="rotate(-12 450 210)"/><use href="#ring" transform="rotate(-6 450 210)"/>
+    <use href="#ring"/><use href="#ring" transform="rotate(6 450 210)"/><use href="#ring" transform="rotate(12 450 210)"/>
+    <use href="#ring" transform="rotate(18 450 210)"/><use href="#ring" transform="rotate(24 450 210)"/><use href="#ring" transform="rotate(30 450 210)"/><use href="#ring" transform="rotate(36 450 210)"/>
+  </g>
+  <circle cx="450" cy="210" r="5" fill="#fff"/>
+  <circle cx="450" cy="210" r="14" stroke="#fff" stroke-opacity=".65"/>
+  <circle cx="174" cy="210" r="4" fill="#eee"/><circle cx="726" cy="210" r="4" fill="#eee"/>
+</svg>
