@@ -177,3 +177,48 @@ footer span { align-self: center }
   html { scroll-behavior: auto }
   *, *::before, *::after { animation: none !important; transition: none !important }
 }
+
+.legal-footer-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, auto);
+  align-items: start;
+  gap: 12px 30px;
+}
+.legal-footer p { margin: 0 0 4px; overflow-wrap: anywhere }
+.legal-footer nav { display: flex; flex-wrap: wrap; gap: 0 20px }
+.legal-footer .placeholder { color: #333; font-weight: 650 }
+.legal-back { display: inline-flex; align-items: center; min-height: 44px }
+.legal-page h1 { font-size: clamp(32px, 7vw, 66px) }
+.legal-page main a, .notice-banner a { text-decoration: underline; text-underline-offset: 3px }
+.legal-draft { border: 1px solid #d5d5d5 }
+.legal-draft p { margin-bottom: 0 }
+.legal-related { margin-top: 30px }
+.notice-banner {
+  position: fixed;
+  z-index: 15;
+  inset: auto max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  width: auto;
+  max-width: 760px;
+  max-height: 45vh;
+  overflow: auto;
+  margin-inline: auto;
+  padding: clamp(12px, 3vw, 19px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  color: #171717;
+  background: #fff;
+  border: 1px solid #d6d6d6;
+  border-radius: 17px;
+  box-shadow: 0 6px 26px #0002;
+}
+.notice-banner p { margin: 2px 0 0; color: #4a4a4a; font-size: 13px; line-height: 1.45 }
+.notice-banner .btn { flex: none; cursor: pointer }
+body:has(.notice-banner:not([hidden])) { padding-bottom: 160px }
+@media (max-width: 680px) {
+  .legal-footer-inner { grid-template-columns: 1fr }
+  .notice-banner { flex-direction: column; align-items: stretch; gap: 9px }
+  .notice-banner .btn { align-self: flex-end; min-height: 44px }
+  body:has(.notice-banner:not([hidden])) { padding-bottom: 210px }
+}

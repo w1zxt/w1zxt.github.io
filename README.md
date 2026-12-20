@@ -39,3 +39,9 @@ This is a static website. In the repository settings, open **Pages** and select 
 - Project request: https://github.com/w1zxt/w1zxt.github.io/issues/new?template=project-request.yml
 
 The showcased repositories are independent demonstration projects, not paid-client case studies or testimonials. The site deliberately avoids invented reviews and unsupported service claims.
+
+## Юридические страницы
+
+- `/privacy/` и `/terms/` опубликованы как неиндексируемые проекты с незаполненными реквизитами. Они не подтверждают соблюдение закона или регистрацию оператора.
+- Сайт не подключает аналитику, не устанавливает собственные cookie и не содержит встроенных форм. Единственная запись в `localStorage` запоминает закрытие уведомления. GitHub Issues — публичная внешняя площадка, не канал передачи персональных данных.
+- Перед запуском формы, оплаты или аналитики уточните с законным представителем и профильным специалистом, кто является оператором и исполнителем. Проверьте основания обработки, требования к уведомлению Роскомнадзора, локализации, трансграничной передаче, защите и хранению данных. Возможное согласие оформляется отдельно от политики и соглашения, с незаполненной по умолчанию галочкой и фиксацией версии согласия. Не запрашивайте лишние данные.

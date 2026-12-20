@@ -66,3 +66,27 @@ if (!motion.matches && "IntersectionObserver" in window) {
     observer.observe(node);
   });
 }
+
+const privacyNotice = document.getElementById("privacyNotice");
+const dismissPrivacyNotice = document.getElementById("dismissPrivacyNotice");
+const privacyNoticeStorageKey = "w1zxt.privacyNoticeDismissed.v1";
+
+if (privacyNotice && dismissPrivacyNotice) {
+  let dismissed = false;
+  try {
+    dismissed = localStorage.getItem(privacyNoticeStorageKey) === "1";
+  } catch {
+    // When storage is unavailable, the visitor can still close this notice.
+  }
+  privacyNotice.hidden = dismissed;
+  dismissPrivacyNotice.addEventListener("click", () => {
+    try {
+      localStorage.setItem(privacyNoticeStorageKey, "1");
+    } catch {
+      // Do not block browsing if the browser forbids storage.
+    }
+    const nextFocus = document.querySelector(".legal-footer a[href='/privacy/']");
+    privacyNotice.hidden = true;
+    if (nextFocus) nextFocus.focus({ preventScroll: true });
+  });
+}
